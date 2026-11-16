@@ -194,6 +194,28 @@ pytest
   suite rather than passing silently, so run `pytest` after touching that file. In
   `tg_calendar.py` itself the figure space is built as `chr(0x2007)` — keep it that way.
 
+### The CI run, on this machine
+
+This repository carries no runner of its own: `tools/local_ci.py` of the `tg_common` package
+repeats the workflow above locally when that package's clone sits next to this one. It takes
+the code from the git index (what the next commit will contain, without untracked files),
+builds a fresh environment for each Python version of the matrix with the newest packages
+`requirements-dev.txt` allows, runs the same five steps and prints one table: repository,
+Python version, step.
+
+```bash
+python ../tg_common/tools/local_ci.py run
+python ../tg_common/tools/local_ci.py run --python 3.12
+python ../tg_common/tools/local_ci.py run --source HEAD
+```
+
+`run` alone takes every step on both Python versions; `--python` keeps one version,
+`--source HEAD` tests the last commit instead of the index. The tool needs PyYAML, an
+interpreter of each matrix version and a root folder outside the repositories for its
+environments (`LOCAL_CI_ROOT`). CI runs on Ubuntu: a local run on Windows checks the Python
+versions, the fresh packages and the committed file set, but not what depends on the
+operating system.
+
 ## License
 
 Apache-2.0.
