@@ -6,5 +6,5 @@
 # it — that is a linter able to fail a build nobody touched. Let Dependabot propose the
 # bump so CI answers first.
 pytest>=9.2.0,<10
-ruff>=0.17.3,<0.18
-packaging>=26.3,<27        # check_versions.py compares versions with it
+ruff>=0.17.6,<0.18
+packaging>=26.4,<27        # check_versions.py compares versions with it
